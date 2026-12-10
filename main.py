@@ -23,4 +23,6 @@ assert 1 <= len(ENTRY) <= 1000, f"entry must be 1-1000 chars, got {len(ENTRY)}"
 out = Path("/output/entry.txt")
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(ENTRY, encoding="utf-8")
+# Round-trip check: the file the judge reads must be exactly the recipe.
+assert out.read_text(encoding="utf-8") == ENTRY, "entry.txt differs from ENTRY"
 print(f"wrote {len(ENTRY)} characters to {out}")
